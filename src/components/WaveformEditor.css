@@ -1,0 +1,316 @@
+.waveform-editor {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--bg-base);
+}
+
+/* ── Toolbar ── */
+.waveform-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.waveform-toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.waveform-btn-play {
+  min-width: 80px;
+}
+
+.waveform-btn-play.playing {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.waveform-btn-loop.active {
+  background: var(--accent-dim);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ── Gain Bar ── */
+.waveform-gain-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.btn-xs {
+  padding: 4px 10px;
+  font-size: 9px;
+}
+
+.gain-slider {
+  flex: 1;
+  max-width: 200px;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 3px;
+  background: var(--border);
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+}
+
+.gain-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  background: var(--text-secondary);
+  border-radius: 50%;
+  cursor: ew-resize;
+  transition: background 0.1s;
+}
+
+.gain-slider::-webkit-slider-thumb:hover {
+  background: var(--accent);
+}
+
+.gain-slider:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.gain-value {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text-secondary);
+  min-width: 60px;
+  text-align: right;
+}
+
+.gain-value.positive { color: var(--accent); }
+.gain-value.negative { color: var(--text-secondary); }
+
+.waveform-timeinfo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 12px;
+}
+
+.waveform-time-sep {
+  color: var(--text-muted);
+  font-family: var(--mono);
+  font-size: 11px;
+}
+
+.waveform-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.waveform-toolbar-sep {
+  width: 1px;
+  height: 16px;
+  background: var(--border);
+  margin: 0 4px;
+}
+
+/* Danger / destructive action button */
+.btn-danger {
+  border-color: #c0392b;
+  color: #e74c3c;
+}
+.btn-danger:hover:not(:disabled) {
+  background: rgba(231, 76, 60, 0.12);
+  border-color: #e74c3c;
+  color: #ff6b6b;
+}
+
+.waveform-zoom-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text-secondary);
+  min-width: 36px;
+  text-align: center;
+}
+
+/* ── Canvas ── */
+.waveform-canvas-wrap {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-base);
+}
+
+.waveform-canvas {
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.waveform-canvas.ready {
+  opacity: 1;
+}
+
+/* Loading state */
+.waveform-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: var(--text-muted);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+}
+
+.waveform-loading-bar {
+  width: 200px;
+  height: 2px;
+  background: var(--border);
+  border-radius: 1px;
+  overflow: hidden;
+  position: relative;
+}
+
+.waveform-loading-bar::after {
+  content: '';
+  position: absolute;
+  left: -50%;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  background: var(--accent);
+  animation: loading 1s ease-in-out infinite;
+}
+
+@keyframes loading {
+  0% { left: -50%; }
+  100% { left: 100%; }
+}
+
+/* ── WaveSurfer region handles (rendered by RegionsPlugin) ── */
+/* Give the resize handles a more visible style */
+[part="region-handle-left"],
+[part="region-handle-right"] {
+  width: 3px !important;
+  background: rgba(255, 255, 255, 0.7) !important;
+}
+
+/* ── Minimap ── */
+.waveform-minimap {
+  height: 40px;
+  flex-shrink: 0;
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border);
+  overflow: hidden;
+}
+
+/* ── Trim Controls ── */
+.trim-controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 16px;
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.trim-slider-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+}
+
+.trim-slider {
+  flex: 1;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 3px;
+  background: var(--border);
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+}
+
+.trim-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  background: var(--accent);
+  border-radius: 50%;
+  cursor: ew-resize;
+  box-shadow: 0 0 8px var(--accent-dim);
+  transition: transform 0.1s ease;
+}
+
+.trim-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.3);
+}
+
+.trim-slider:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.trim-slider:disabled::-webkit-slider-thumb {
+  cursor: not-allowed;
+}
+
+.trim-time {
+  min-width: 64px;
+  text-align: center;
+}
+
+/* Editable time — shows a cursor hint */
+.trim-time-editable {
+  cursor: text;
+  border-bottom: 1px dashed var(--text-muted);
+  padding-bottom: 1px;
+  transition: border-color 0.15s, color 0.15s;
+}
+.trim-time-editable:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* Input that replaces the time display when editing */
+.trim-time-input {
+  width: 72px;
+  background: var(--bg-base);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 11px;
+  text-align: center;
+  padding: 2px 4px;
+  outline: none;
+}
+
+.trim-selection-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 80px;
+  padding: 0 16px;
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+}

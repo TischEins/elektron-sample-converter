@@ -1,0 +1,164 @@
+.export-panel {
+  padding: 10px 16px;
+  background: var(--bg-surface);
+}
+
+.export-summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.export-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.export-stat-divider {
+  width: 1px;
+  height: 24px;
+  background: var(--border);
+  flex-shrink: 0;
+}
+
+.export-spec {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.export-spec-tag {
+  padding: 2px 7px;
+  border: 1px solid var(--success);
+  border-radius: 2px;
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--success);
+  letter-spacing: 0.1em;
+}
+
+.export-name {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.export-name-field {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-base);
+  padding: 0 8px;
+  transition: border-color 0.12s ease;
+}
+
+.export-name-field:focus-within {
+  border-color: var(--accent);
+}
+
+.export-name-input {
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: var(--mono);
+  font-size: 12px;
+  padding: 5px 0;
+  width: 160px;
+  outline: none;
+}
+
+.export-name-ext {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.export-spacer { flex: 1; }
+
+.export-success {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: 11px;
+}
+
+.export-success-icon {
+  color: var(--success);
+  font-weight: bold;
+}
+
+.export-success-text {
+  color: var(--text-secondary);
+}
+
+.export-path {
+  color: var(--success);
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.export-error {
+  color: var(--danger);
+  font-family: var(--mono);
+  font-size: 11px;
+  max-width: 300px;
+}
+
+.export-folder {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.export-folder-path {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--accent);
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.export-folder-path.empty {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.export-buttons {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.export-btn {
+  flex-shrink: 0;
+  min-width: 140px;
+}
+
+.export-btn.loading {
+  opacity: 0.7;
+}
+
+.export-spinner {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border: 1.5px solid rgba(0,0,0,0.3);
+  border-top-color: #0a0a0c;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
